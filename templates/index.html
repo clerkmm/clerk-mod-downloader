@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-4">
+  <h1 class="text-xl font-bold text-slate-900">
+    {% if search_query %}
+      Search Results for "{{ search_query }}"
+    {% elif active_category and active_category != 'All' %}
+      {{ active_category }} Downloads
+    {% else %}
+      Latest APKs & PC Software
+    {% endif %}
+  </h1>
+  <span class="text-xs text-slate-500">{{ apps|length }} items found</span>
+</div>
+
+{% if apps %}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for app in apps %}
+  <a href="/app/{{ app.id }}" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition flex items-center gap-4">
+    <img src="{{ app.icon_url or 'https://cdn-icons-png.flaticon.com/512/2991/2991148.png' }}"
+         alt="{{ app.name }}" class="w-16 h-16 rounded-xl object-cover bg-slate-100 border">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">
+          {{ app.platform }}
+        </span>
+        <span class="text-xs text-slate-400">{{ app.category }}</span>
+      </div>
+      <h2 class="font-bold text-slate-900 truncate mt-1">{{ app.name }}</h2>
+      <p class="text-xs text-slate-500 truncate">{{ app.version }} • {{ app.size }}</p>
+      <div class="mt-2 flex items-center justify-between">
+        <span class="text-xs text-slate-400">⬇ {{ app.downloads }} downloads</span>
+        <span class="text-xs font-semibold text-emerald-600">Download →</span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="bg-white rounded-xl border p-10 text-center">
+  <p class="text-slate-500">No apps found yet. Upload your first APK or EXE via the Admin Telegram Bot!</p>
+</div>
+{% endif %}
+
+{% endblock %}

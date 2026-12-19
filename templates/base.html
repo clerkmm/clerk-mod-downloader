@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Clerk Mod Downloader - Free APK & EXE Downloads{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6182000369214853"
+     crossorigin="anonymous"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2 font-extrabold text-xl tracking-tight">
+        <span class="bg-white text-emerald-600 px-2 py-0.5 rounded-lg">CM</span>
+        <span>Clerk Mod Downloader</span>
+      </a>
+
+      <form action="/" method="get" class="flex-1 max-w-md flex">
+        <input type="text" name="q" value="{{ search_query or '' }}" placeholder="Search APKs, Windows EXEs, tools..."
+               class="w-full px-4 py-2 rounded-l-lg text-slate-900 focus:outline-none text-sm">
+        <button type="submit" class="bg-emerald-800 hover:bg-emerald-900 px-4 py-2 rounded-r-lg font-semibold text-sm">
+          Search
+        </button>
+      </form>
+
+      <nav class="flex items-center gap-4 text-sm font-medium">
+        <a href="/" class="hover:underline">Home</a>
+        <a href="/?category=Games" class="hover:underline">Games</a>
+        <a href="/?category=PC Software" class="hover:underline">PC EXE</a>
+        <a href="/page/about" class="hover:underline">About</a>
+      </nav>
+    </div>
+
+    <div class="bg-emerald-700">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex gap-2 overflow-x-auto text-xs font-semibold">
+        {% for cat in categories %}
+          <a href="/?category={{ cat }}"
+             class="px-3 py-1 rounded-full whitespace-nowrap {% if active_category == cat %}bg-white text-emerald-700{% else %}bg-emerald-600 text-white hover:bg-emerald-500{% endif %}">
+            {{ cat }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-2 gap-6 text-sm">
+      <div>
+        <h3 class="text-white font-bold text-base mb-2">Clerk Mod Downloader</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          Fast, direct downloads for Android APKs and Windows EXE installers. Verified links and high-speed servers.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-4 md:justify-end items-center text-xs font-medium">
+        <a href="/" class="hover:text-white">Home</a>
+        <a href="/page/about" class="hover:text-white">About Us</a>
+        <a href="/page/privacy" class="hover:text-white">Privacy Policy</a>
+        <a href="/page/terms" class="hover:text-white">Terms of Service</a>
+        <a href="/page/dmca" class="hover:text-white">DMCA</a>
+        <a href="/page/contact" class="hover:text-white">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 text-center py-4 text-xs text-slate-500">
+      &copy; 2026 Clerk Mod Downloader. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>

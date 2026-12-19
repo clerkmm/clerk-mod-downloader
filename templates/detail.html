@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Download {{ app.name }} ({{ app.version }}) - Clerk Mod Downloader{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+  <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+    <img src="{{ app.icon_url or 'https://cdn-icons-png.flaticon.com/512/2991/2991148.png' }}"
+         alt="{{ app.name }}" class="w-24 h-24 rounded-2xl object-cover border bg-slate-50">
+    <div class="flex-1">
+      <div class="flex flex-wrap gap-2 mb-1">
+        <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-700">{{ app.platform }}</span>
+        <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-600">{{ app.category }}</span>
+      </div>
+      <h1 class="text-2xl font-extrabold text-slate-900">{{ app.name }}</h1>
+      <p class="text-sm text-slate-500 mt-1">Version: <strong>{{ app.version }}</strong> • Size: <strong>{{ app.size }}</strong> • Updated: {{ app.created_at }}</p>
+    </div>
+  </div>
+
+  <div class="my-6 bg-slate-100 border border-dashed border-slate-300 rounded-lg h-28 flex items-center justify-center text-xs text-slate-500">
+    ADVERTISEMENT SLOT (In-Article / Display AdSense Unit)
+  </div>
+
+  <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center my-6">
+    <button id="start-btn" onclick="startCountdown()"
+            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl shadow text-base transition">
+      ⬇️ Download {{ app.platform }} ({{ app.size }})
+    </button>
+
+    <div id="timer-box" class="hidden">
+      <p class="text-sm font-semibold text-slate-700">Preparing your secure download link...</p>
+      <p class="text-2xl font-extrabold text-emerald-600 mt-1">Please wait <span id="countdown">10</span> seconds</p>
+    </div>
+
+    <div id="final-box" class="hidden">
+      <p class="text-xs text-emerald-700 font-semibold mb-2">✅ Your file is ready!</p>
+      <a href="/download/{{ app.id }}"
+         class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3.5 rounded-xl shadow text-base transition">
+        🚀 Click Here to Start Download
+      </a>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <h2 class="font-bold text-lg text-slate-900 mb-2">About {{ app.name }}</h2>
+    <p class="text-sm text-slate-600 whitespace-pre-line leading-relaxed">{{ app.description }}</p>
+  </div>
+</div>
+
+<script>
+function startCountdown() {
+  document.getElementById('start-btn').classList.add('hidden');
+  document.getElementById('timer-box').classList.remove('hidden');
+  let seconds = 10;
+  const display = document.getElementById('countdown');
+  const interval = setInterval(() => {
+    seconds--;
+    display.textContent = seconds;
+    if (seconds <= 0) {
+      clearInterval(interval);
+      document.getElementById('timer-box').classList.add('hidden');
+      document.getElementById('final-box').classList.remove('hidden');
+    }
+  }, 1000);
+}
+</script>
+{% endblock %}

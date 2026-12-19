@@ -1,0 +1,5 @@
+Flask==3.0.3
+gunicorn==22.0.0
+psycopg2-binary==2.9.9
+pyTelegramBotAPI==4.19.1
+requests==2.32.3
