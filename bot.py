@@ -15,12 +15,12 @@ def is_admin(message):
 def main_menu():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
     markup.row(
-        types.KeyboardButton("📤 Upload App (File / Link)", style="success"),  # Green
-        types.KeyboardButton("📊 Site Stats", style="primary")                 # Blue
+        types.KeyboardButton("📤 Upload App (File / Link)"),
+        types.KeyboardButton("📊 Site Stats")
     )
     markup.row(
-        types.KeyboardButton("✏️ Edit App", style="primary"),                  # Blue
-        types.KeyboardButton("🗑️ Delete App", style="danger")                  # Red
+        types.KeyboardButton("✏️ Edit App"),
+        types.KeyboardButton("🗑️ Delete App")
     )
     return markup
 
